@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#111; color:#fff; text-align:center; font-family:sans-serif; padding:40px;">
+  <h3>Ícone Oficial M³ (512x512 PNG)</h3>
+  <canvas id="c" width="512" height="512" style="border-radius:100px; box-shadow:0 10px 30px #000;"></canvas><br><br>
+  <a id="dl" download="icone.png" style="background:#d4af37; color:#000; padding:16px 28px; border-radius:10px; font-weight:bold; text-decoration:none; display:inline-block; font-size:18px;">⬇️ BAIXAR icone.png</a>
+  <script>
+    const c = document.getElementById('c'), ctx = c.getContext('2d');
+    ctx.fillStyle = '#090B0D'; ctx.fillRect(0, 0, 512, 512);
+    const grad = ctx.createLinearGradient(80, 60, 430, 460);
+    grad.addColorStop(0, '#FCE38A'); grad.addColorStop(0.5, '#D4AF37'); grad.addColorStop(1, '#997A15');
+    ctx.beginPath(); ctx.moveTo(256, 54); ctx.lineTo(416, 116); ctx.lineTo(416, 248);
+    ctx.bezierCurveTo(416, 354, 348, 434, 256, 458); ctx.bezierCurveTo(164, 434, 96, 354, 96, 248);
+    ctx.lineTo(96, 116); ctx.closePath();
+    ctx.fillStyle = '#121815'; ctx.fill(); ctx.lineWidth = 18; ctx.strokeStyle = grad; ctx.stroke();
+    ctx.fillStyle = grad; ctx.font = '900 135px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('M³', 256, 268);
+    document.getElementById('dl').href = c.toDataURL('image/png');
+  </script>
+</body>
+</html>
