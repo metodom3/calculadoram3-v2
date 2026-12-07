@@ -1,8 +1,8 @@
-const CACHE_NAME = 'calc-m3-v2-cache';
+const CACHE_NAME = 'calc-m3-v2-cache-v3';
 const urlsToCache = ['./', 'index.html', 'manifest.json', 'icone.svg'];
 
-
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
   );
