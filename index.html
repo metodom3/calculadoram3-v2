@@ -9,6 +9,25 @@
 <link rel="manifest" href="manifest.json" />
  />
   <link rel="manifest" href="manifest.json" />
+    .btn-instalar-pwa {
+      display: none;
+      width: 100%;
+      padding: 12px;
+      margin-top: 14px;
+      background: transparent;
+      color: #f5d061;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: all 0.2s;
+    }
+
+    .btn-instalar-pwa:hover {
+      background: rgba(212, 175, 55, 0.12);
+    }
 <style>
     * {
       box-sizing: border-box;
@@ -409,7 +428,8 @@
           <strong id="poteSalario" style="color: #34d399;">R$ 17,42</strong>
         </div>
       </div>
-    </div>
+    </div>    <button id="btnInstalarApp" class="btn-instalar-pwa" onclick="instalarPWA()">📲 INSTALAR APP M³ NO CELULAR</button>
+
   </div>
 
   <script>
@@ -491,5 +511,47 @@
     }
   </script>
 
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+
+    let eventoInstalacao = null;
+    const btnInstalar = document.getElementById('btnInstalarApp');
+    const jaInstalado = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+    // Captura o convite nativo de instalação no Android/Chrome
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      eventoInstalacao = e;
+      if (!jaInstalado) {
+        btnInstalar.style.display = 'block';
+      }
+    });
+
+    // Se for iPhone (iOS) e ainda não estiver instalado, mostra o botão com instrução
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (isIOS && !jaInstalado) {
+      btnInstalar.style.display = 'block';
+    }
+
+    async function instalarPWA() {
+      if (eventoInstalacao) {
+        eventoInstalacao.prompt();
+        const { outcome } = await eventoInstalacao.userChoice;
+        if (outcome === 'accepted') {
+          btnInstalar.style.display = 'none';
+        }
+        eventoInstalacao = null;
+      } else if (isIOS) {
+        alert('📲 Para instalar no iPhone:\n1. Toque no ícone de Compartilhar (quadrado com seta para cima) na barra inferior.\n2. Role e toque em "Adicionar à Tela de Início".');
+      }
+    }
+
+    // Esconde o botão automaticamente assim que a instalação concluir
+    window.addEventListener('appinstalled', () => {
+      btnInstalar.style.display = 'none';
+    });
+  </script>
 </body>
 </html>
