@@ -1,11 +1,20 @@
-const CACHE_NAME = 'calc-m3-v2-cache-v3';
-const urlsToCache = ['./', 'index.html', 'manifest.json', 'icone.svg'];
+const CACHE_NAME = 'calc-m3-v2-apk';
+const urlsToCache = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icone.png'
+];
 
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
   );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(clients.claim());
 });
 
 self.addEventListener('fetch', event => {
