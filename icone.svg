@@ -1,0 +1,17 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://w3.org">
+  <rect width="512" height="512" rx="110" fill="#090B0D"/>
+  <defs>
+    <linearGradient id="ouroM3" x1="80" y1="60" x2="430" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE38A"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#997A15"/>
+    </linearGradient>
+    <linearGradient id="fundoEscudo" x1="256" y1="50" x2="256" y2="462" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18221D"/>
+      <stop offset="100%" stop-color="#080A0C"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 54L416 116V248C416 354 348 434 256 458C164 434 96 354 96 248V116L256 54Z" fill="url(#fundoEscudo)" stroke="url(#ouroM3)" stroke-width="18"/>
+  <path d="M256 84L386 135V245C386 334 329 401 256 422C183 401 126 334 126 245V135L256 84Z" stroke="#10B981" stroke-width="7" stroke-opacity="0.75"/>
+  <text x="256" y="295" text-anchor="middle" fill="url(#ouroM3)" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="132" letter-spacing="-4">M³</text>
+</svg>

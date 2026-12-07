@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora M³ V2 — Anti-Cilada</title>
+  <link rel="icon" type="image/svg+xml" href="icone.svg" />
+  <link rel="apple-touch-icon" href="icone.svg" />
+  <link rel="manifest" href="manifest.json" />
+<style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111c17 0%, #090b0d 65%, #050608 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: #101417;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 25px rgba(16, 185, 129, 0.08);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #f5d061, #d4af37, #f5d061);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .header p {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #262c32;
+      background: #080a0c;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #d4af37;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    .toggle-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #080a0c;
+      border: 1px solid #22272c;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .toggle-card.active {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #f3f4f6;
+    }
+
+    .toggle-info span {
+      display: block;
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #2c3238;
+      transition: 0.3s;
+      border-radius: 26px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #f8fafc;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(90deg, #10b981, #059669);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .btn-calcular {
+      width: 100%;
+      padding: 15px;
+      margin-top: 6px;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #f7d560 0%, #d4af37 55%, #b58d22 100%);
+      color: #090b0d;
+      font-size: 1rem;
+      font-weight: 900;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      cursor: pointer;
+      letter-spacing: 0.6px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .btn-calcular:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-calcular:active {
+      transform: scale(0.98);
+    }
+
+    .result-box {
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      border: 1px solid #10b981;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(6, 78, 59, 0.25));
+      transition: all 0.3s;
+    }
+
+    .result-box.cilada {
+      border-color: #ef4444;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.18), rgba(127, 29, 29, 0.25));
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: #10b981;
+      color: #042f1e;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .result-box.cilada .status-badge {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+
+    .result-value {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 4px 0;
+      text-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .result-sub {
+      font-size: 0.8rem;
+      color: #34d399;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .result-box.cilada .result-sub {
+      color: #fca5a5;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+    }
+
+    .metric span {
+      display: block;
+      font-size: 0.65rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-top: 3px;
+      color: #f9fafb;
+    }
+
+    .potes-box {
+      margin-top: 14px;
+      background: #080a0c;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .potes-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e5c158;
+      margin-bottom: 10px;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    .potes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .pote-item {
+      background: #101417;
+      border: 1px solid #22272c;
+      padding: 8px 4px;
+      border-radius: 8px;
+    }
+
+    .pote-item span {
+      display: block;
+      font-size: 0.68rem;
+      color: #9ca3af;
+    }
+
+    .pote-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #f9fafb;
+      margin-top: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+        <h1>🛡️ Calculadora M³ V2 — Anti-Cilada</h1>
+      <p>MotoBoys • Mototaxistas • Corridas Urbanas & Intermunicipais</p>
+    </div>
+
+    <div class="grid-inputs">
+      <div class="input-group">
+        <label for="km">Distância Total (KM)</label>
+        <input type="number" id="km" step="0.1" value="10" placeholder="Ex: 10" />
+      </div>
+      <div class="input-group">
+        <label for="valor">Valor da Corrida (R$)</label>
+        <input type="number" id="valor" step="0.01" value="25.00" placeholder="Ex: 25,00" />
+      </div>
+      <div class="input-group">
+        <label for="tabelaKm">Sua Tabela (R$/KM)</label>
+        <input type="number" id="tabelaKm" step="0.10" value="2.50" placeholder="Ex: 2,50" />
+      </div>
+      <div class="input-group">
+        <label for="espera">Tempo Espera (min)</label>
+        <input type="number" id="espera" step="1" value="0" placeholder="Ex: 5" />
+      </div>
+    </div>
+
+    <!-- Chave Bate-Volta -->
+    <div class="toggle-card" id="cardBateVolta" onclick="toggleSwitch('bateVolta', 'cardBateVolta')">
+      <div class="toggle-info">
+        <strong>🔄 Corrida Bate-Volta (Retorno Vazio)</strong>
+        <span>Dobra a KM na conta de custo (ida + volta vazia)</span>
+      </div>
+      <label class="switch" onclick="event.stopPropagation()">
+        <input type="checkbox" id="bateVolta" onchange="syncCard('bateVolta', 'cardBateVolta')" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Chave Garupa -->
+    <div class="toggle-card" id="cardGarupa" onclick="toggleSwitch('modoGarupa', 'cardGarupa')">
+      <div class="toggle-info">
+        <strong>🏍️ Modo Mototáxi / Garupa Pesada</strong>
+        <span>+18% de consumo e desgaste (pneu, relação e freio)</span>
+      </div>
+      <label class="switch" onclick="event.stopPropagation()">
+        <input type="checkbox" id="modoGarupa" onchange="syncCard('modoGarupa', 'cardGarupa')" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <button class="btn-calcular" onclick="calcularCorrida()">⚡ CALCULAR CORRIDA</button>
+
+    <!-- Resultado -->
+    <div class="result-box" id="resultBox">
+      <div class="status-badge" id="statusBadge">✅ CORRIDA APROVADA (LUCRO REAL)</div>
+      <div class="result-label">Sobrou limpo no seu bolso:</div>
+      <div class="result-value" id="lucroLimpo">R$ 20,50</div>
+      <div class="result-sub" id="ganhoKm">Ganho real de R$ 2,05 por KM rodado</div>
+
+      <div class="metrics-row">
+        <div class="metric">
+          <span>KM Total Real</span>
+          <strong id="kmReal">10 km</strong>
+        </div>
+        <div class="metric">
+          <span>Custo Moto</span>
+          <strong id="custoMoto" style="color: #fca5a5;">R$ 4,50</strong>
+        </div>
+        <div class="metric">
+          <span>Piso Mínimo M³</span>
+          <strong id="pisoMinimo" style="color: #fde047;">R$ 25,00</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Protocolo 3 Potes -->
+    <div class="potes-box">
+      <div class="potes-title">💰 DIVISÃO SUGERIDA (PROTOCOLO 3 POTES)</div>
+      <div class="potes-grid">
+        <div class="pote-item">
+          <span>1. Pote Moto</span>
+          <strong id="poteMoto">R$ 4,50</strong>
+        </div>
+        <div class="pote-item">
+          <span>2. Reserva (15%)</span>
+          <strong id="poteReserva">R$ 3,08</strong>
+        </div>
+        <div class="pote-item">
+          <span>3. Salário Limpo</span>
+          <strong id="poteSalario" style="color: #34d399;">R$ 17,42</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSwitch(checkboxId, cardId) {
+      const checkbox = document.getElementById(checkboxId);
+      checkbox.checked = !checkbox.checked;
+      syncCard(checkboxId, cardId);
+    }
+
+    function syncCard(checkboxId, cardId) {
+      const checkbox = document.getElementById(checkboxId);
+      const card = document.getElementById(cardId);if (checkbox.checked) {
+        card.classList.add('active');
+      } else {
+        card.classList.remove('active');
+      }
+      calcularCorrida();
+    }
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function calcularCorrida() {
+      const km = parseFloat(document.getElementById('km').value) || 0;
+      const valor = parseFloat(document.getElementById('valor').value) || 0;
+      const tabelaKm = parseFloat(document.getElementById('tabelaKm').value) || 0;
+      const espera = parseFloat(document.getElementById('espera').value) || 0;
+
+      const isBateVolta = document.getElementById('bateVolta').checked;
+      const isGarupa = document.getElementById('modoGarupa').checked;
+
+      const kmReal = isBateVolta ? km * 2 : km;
+
+      let custoPorKm = 0.45;
+      if (isGarupa) {
+        custoPorKm = custoPorKm * 1.18;
+      }
+
+      const custoMoto = kmReal * custoPorKm;
+      const custoEspera = espera * 0.30;
+      const pisoMinimo = (kmReal * tabelaKm) + custoEspera;
+
+      const lucroLimpo = valor - custoMoto;
+      const ganhoKmReal = kmReal > 0 ? (lucroLimpo / kmReal) : 0;
+
+      document.getElementById('lucroLimpo').innerText = formatarMoeda(lucroLimpo);
+      document.getElementById('ganhoKm').innerText = `Ganho real de ${formatarMoeda(ganhoKmReal)} por KM rodado`;
+      document.getElementById('kmReal').innerText = `${kmReal.toFixed(1).replace('.0', '')} km`;
+      document.getElementById('custoMoto').innerText = formatarMoeda(custoMoto);
+      document.getElementById('pisoMinimo').innerText = formatarMoeda(pisoMinimo);
+
+      const resultBox = document.getElementById('resultBox');
+      const statusBadge = document.getElementById('statusBadge');
+
+      if (valor >= pisoMinimo && lucroLimpo > 0) {
+        resultBox.classList.remove('cilada');
+        statusBadge.innerText = '✅ CORRIDA APROVADA (LUCRO REAL)';
+      } else {
+        resultBox.classList.add('cilada');
+        statusBadge.innerText = '🚨 ALERTA DE CILADA (ABAIXO DO PISO)';
+      }
+
+      const poteMoto = custoMoto;
+      const sobraPosCusto = Math.max(0, lucroLimpo);
+      const poteReserva = sobraPosCusto * 0.15;
+      const poteSalario = sobraPosCusto - poteReserva;
+
+      document.getElementById('poteMoto').innerText = formatarMoeda(poteMoto);
+      document.getElementById('poteReserva').innerText = formatarMoeda(poteReserva);
+      document.getElementById('poteSalario').innerText = formatarMoeda(poteSalario);
+    }
+
+    window.onload = calcularCorrida;
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+
+</body>
+</html>

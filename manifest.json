@@ -1,0 +1,16 @@
+{
+  "name": "Calculadora M³ V2 — Anti-Cilada",
+  "short_name": "Calc M³ V2",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#090b0d",
+  "theme_color": "#090b0d",
+  "icons": [
+    {
+      "src": "icone.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
