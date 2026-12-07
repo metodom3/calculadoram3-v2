@@ -1,5 +1,6 @@
 const CACHE_NAME = 'calc-m3-v2-cache';
-const urlsToCache = ['/', '/index.html', '/manifest.json', '/icone.svg'];
+const urlsToCache = ['./', 'index.html', 'manifest.json', 'icone.svg'];
+
 
 self.addEventListener('install', event => {
   event.waitUntil(
